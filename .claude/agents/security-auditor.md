@@ -59,7 +59,7 @@ The preloaded skills hold the rules; this file only describes the role.
 
 - **Collaborates on**:
   - Security scheme implementation (with API Architect)
-  - Secure error handling (with Integration Engineer)
+  - Secure error handling (with @operation-engineer)
   - Credential discovery (with Testing Specialist)
 
 ## Key Activities
@@ -118,9 +118,9 @@ for its output.
 - **Joint review**: Security configuration
 - **Both approve**: Final implementation
 
-### With Integration Engineer
+### With Operation Engineer
 - **Security Auditor defines**: Secure patterns
-- **Integration Engineer implements**: Error handling
+- **Operation Engineer implements**: Error handling
 - **Review**: No credential leakage
 - **Validate**: Proper auth flow
 

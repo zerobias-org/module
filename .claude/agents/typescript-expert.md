@@ -27,7 +27,7 @@ skills:
 - Design interfaces and classes
 - Review the TypeScript compiler configuration
 - Ensure proper type usage
-- Review Integration Engineer's implementations
+- Review the Client and producer implementations
 - Optimize bundle size and performance
 - Maintain code quality standards
 
@@ -54,7 +54,7 @@ skills:
   - Import/export structure
 
 - **Collaborates on**:
-  - HTTP client implementation (with Integration Engineer)
+  - HTTP client implementation (with @client-engineer)
   - Type mapping from API (with API Architect)
   - Test type assertions (with Testing Specialist)
 
@@ -87,8 +87,8 @@ Mappers follow "The mapper shape" in the `mapping` skill, so the compiler report
 
 ## Collaboration Requirements
 
-### With Integration Engineer
-- **Integration Engineer provides**: HTTP patterns and error handling guidance
+### With Client Engineer and Operation Engineer
+- **They provide**: the Client, the producers and their error handling
 - **TypeScript Expert ensures**: Type safety in implementations
 - **Review**: Client and producer implementations for type safety
 - **Validate**: Patterns correctly applied

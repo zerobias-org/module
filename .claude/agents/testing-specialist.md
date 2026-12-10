@@ -53,7 +53,7 @@ which test tasks the gate runs and how to read the test counts in the stamp. The
   - Fixture management
 
 - **Collaborates on**:
-  - Mock patterns (with Integration Engineer and @mock-specialist)
+  - Mock patterns (with @mock-specialist)
   - Type assertions (with TypeScript Expert)
   - Credential handling (with Security Auditor)
 
@@ -80,12 +80,6 @@ which test tasks the gate runs and how to read the test counts in the stamp. The
   - The checks at the end of each `testing` reference file produce the expected output
 
 ## Collaboration Requirements
-
-### With Integration Engineer
-- **Integration Engineer provides**: Expected behaviors
-- **Testing Specialist creates**: The tests
-- **Review**: Mock accuracy
-- **Validate**: Error scenarios
 
 ### With TypeScript Expert
 - **TypeScript Expert provides**: Type assertions

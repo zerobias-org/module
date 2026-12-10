@@ -110,7 +110,7 @@ lifecycle:
   gate:
     command: ./gradlew gate
     tools: [dataloader]
-  gateCheck:   ./gradlew gaateCheck
+  gateCheck:   ./gradlew gateCheck
   version:     ./gradlew versionStandardPackages
   publish:     ./gradlew publish
   # Org-first SDLC: publish an org-private rc + queue the org dataloader

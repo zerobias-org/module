@@ -1,7 +1,7 @@
 ---
 name: api-reviewer
 description: Reviews api.yml + connectionProfile.yml + connectionState.yml for codegen-readiness and naming against the api-spec and connection-profile skills. Owns Gate 1.
-tools: Read, Write, Edit, Grep, Glob
+tools: Read, Write, Edit, Grep, Glob, Bash
 model: inherit
 skills:
   - gates

@@ -1,6 +1,6 @@
 ---
 name: scaffolding
-description: Scaffolds a new module with the Yeoman generator (`yo @zerobias-org/module`) and repairs its output - arguments, connector versus plain (profile-less) module, the files it writes, and the post-scaffold fix list (publishConfig registry, hub-sdk package scope, nock, `"interface": true` and the Impl stub for plain modules). Use when creating a new module, when asked to "scaffold" or "generate" a module, when the generator fails, or when a fresh module does not compile or its `tsconfig.json`, `package.json` or `src/index.ts` needs review.
+description: "Scaffolds a new module with the Yeoman generator (`yo @zerobias-org/module`) and repairs its output - arguments, connector versus plain (profile-less) module, the files it writes, and the post-scaffold fix list (publishConfig registry, hub-sdk package scope, nock, `\"interface\": true` and the Impl stub for plain modules). Use when creating a new module, when asked to \"scaffold\" or \"generate\" a module, when the generator fails, or when a fresh module does not compile or its `tsconfig.json`, `package.json` or `src/index.ts` needs review."
 ---
 
 # Scaffolding a module

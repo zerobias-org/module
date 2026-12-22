@@ -1,6 +1,6 @@
 ---
 name: build-lifecycle
-description: Explains the gradle build of a module as it really runs and which zbb or gradlew command drives each step. Use when running or debugging `zbb generate`, `zbb compile`, `zbb lint`, `zbb validate`, `zbb build` or `zbb test`, when regenerating types after an `api.yml` edit, when a redocly or eslint step fails, when asking what `build` and `gate` actually run, where `generated/` and `hub-sdk/generated` come from, or what `"interface": true` changes.
+description: "Explains the gradle build of a module as it really runs and which zbb or gradlew command drives each step. Use when running or debugging `zbb generate`, `zbb compile`, `zbb lint`, `zbb validate`, `zbb build` or `zbb test`, when regenerating types after an `api.yml` edit, when a redocly or eslint step fails, when asking what `build` and `gate` actually run, where `generated/` and `hub-sdk/generated` come from, or what `\"interface\": true` changes."
 ---
 
 # Build lifecycle

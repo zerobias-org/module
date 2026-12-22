@@ -142,6 +142,18 @@ Show the user the org-loaded module and wait for an explicit confirmation. Silen
 
 After sign-off only: push the branch and open the PR against `dev`, with no version bump. Ask the owner before the push.
 
+## Run report
+
+At the end of the run, interactive or headless, write
+`.claude/.localmemory/create-module-{module-id}/run-report.md` with three lists:
+
+- issues met and the workaround applied for each;
+- gaps or wrong statements found in a skill, agent or command, with the file and the proposed wording;
+- features deferred to a later iteration.
+
+Repeat the report in the final message: `.localmemory` is never committed, so the file alone does not
+reach the owner.
+
 ## Success Criteria
 
 - `check-scaffold.sh` and `check-module.sh --final` exit 0

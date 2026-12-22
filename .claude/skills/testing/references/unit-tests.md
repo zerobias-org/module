@@ -11,7 +11,8 @@ Read this when writing a new unit test file or a nock mock. Paths are relative t
 5. Fixtures
 6. Assertions on generated types
 7. Layout variants that pass the gate
-8. Checks before handing over
+8. Cases to cover
+9. Checks before handing over
 
 ## 1. Files to read first
 
@@ -174,7 +175,28 @@ try {
 File names do not affect discovery in `test/unit/`. A new module should still have unit tests for every
 operation: they are the only tests that run without credentials.
 
-## 8. Checks before handing over
+## 8. Cases to cover
+
+A paged list operation has a test for each of these:
+
+| Case | What it proves |
+|---|---|
+| first page | the default request and the mapping |
+| a later page | the offset or cursor follows the request and is not fixed |
+| a page past the end | client-side paging throws `IllegalArgumentError`; for an upstream-paged list, assert what the API returns |
+| a page size other than the default | the limit sent upstream follows `pageSize` |
+| empty result | `items` is empty and nothing throws |
+
+Every operation also has:
+
+- a record with optional fields missing or `null`: the output holds `undefined` and the mapper does not throw;
+- a path or query value with characters that need encoding (a space, `/`, `&`): the request the code sends
+  matches the mock.
+
+`package/nist/cmvp/test/unit/CertificateProducerTest.test.ts` has the first three paging cases and the
+missing-fields case (`detail-5501-withheld.html`).
+
+## 9. Checks before handing over
 
 Run from the module directory:
 

@@ -85,7 +85,7 @@ async list(results: PagedResults<Site>, organizationId: string): Promise<void> {
   }
 
   results.items = response.data.data.map((item) => toSite(item));
-  results.count = response.data.totalCount || 0;
+  results.count = response.data.totalCount;
 }
 ```
 
@@ -96,8 +96,10 @@ async list(results: PagedResults<Site>, organizationId: string): Promise<void> {
 - Use the parameter names of the upstream API (`offset`/`limit`, `$skip`/`$top`, `page`/`per_page`).
 - Validate that the payload is an array before mapping, and throw `UnexpectedError` when it is not. A
   `?.map(...) || []` fallback turns a broken response into an empty page that looks like a valid result.
-- Set `count` from the total the API reports. Do not use the length of the current page as the total: the
-  caller would conclude there is only one page.
+- Set `count` from the total the API reports, as it is. When the API reports none, leave `count` unset; do
+  not default it to 0, because 0 reads as "no results" and not as "total unknown". The producers in this
+  module and in azureresourcegraph still write `|| 0`; do not copy that into new code.
+- Do not use the length of the current page as the total: the caller would conclude there is only one page.
 - Do not set `pageToken` in this mode.
 
 ## Mode 2: client-side with `ingest`
@@ -159,7 +161,7 @@ async list(results: PagedResults<Resource>, subscriptionIds?: string[]): Promise
   const response = await this.client.query({ query: 'Resources', options /* plus scope */ });
 
   results.items = response.data.map(toResource);
-  results.count = response.totalRecords || 0;
+  results.count = response.totalRecords;
   results.pageToken = response.$skipToken;
 }
 ```
@@ -181,6 +183,7 @@ async list(results: PagedResults<Resource>, subscriptionIds?: string[]): Promise
 | offset computed as `pageNumber * pageSize` | first page never returned | `(pageNumber - 1) * pageSize` |
 | no upper bound on the limit | upstream rejects or truncates large pages | clamp to the documented maximum |
 | `results.count = items.length` in mode 1 | caller sees a single page | use the API's total |
+| `results.count = total \|\| 0` | an unknown total is reported as zero results | assign the total as is; leave it unset when the API has none |
 | `data?.map(...) \|\| []` | malformed response looks like an empty list | validate, throw `UnexpectedError` |
 | assigning `items`/`count` after `ingest` | full array assigned, `ResultLimitExceededError` | let `ingest` set them |
 | `ingest(all)` without page arguments | always page 1, size 50 | pass `results.pageNumber`, `results.pageSize` |

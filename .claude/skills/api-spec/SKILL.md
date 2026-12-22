@@ -226,6 +226,11 @@ components:
 | `type: string`, `format: binary` | file / binary response body | used under non-JSON media types (`image/png`, `model/gltf-binary`) |
 | `type: integer`, `format: int32` / `int64` | `number` | |
 
+Declare a format only when the provider's documentation or a real response shows that every value has
+that form. The mapper builds the core class from the value, and a strict class rejects anything else:
+`UUID` throws `InvalidInputError` on a string that is not a UUID, so one non-conforming record fails the
+whole call. When the form is not certain, use plain `type: string` with no format.
+
 Use `date` for a value with no time of day and `date-time` for an instant; choosing `date-time` for a bare
 date invents a midnight in some time zone. The full format-to-class table and how to build the values are
 in the `mapping` skill.

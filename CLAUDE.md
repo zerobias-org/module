@@ -50,6 +50,8 @@
 - Agents load skills from `.claude/skills/<name>/SKILL.md`
 - Memory in `.claude/.localmemory/{workflow}-{module}/`
 - When the user updates a skill, update it first; check it against `.claude/docs/skill-rubric.md`
+- When a run exposes a gap or a wrong statement in a skill, agent or command, report it with the file and
+  the proposed wording; edit it only when the user asks
 
 The agents handle everything else.
 
